@@ -8,7 +8,6 @@ import (
 	"os"
 
 	"github.com/pastdev/clconf/v3/pkg/core"
-	"github.com/xordataexchange/crypt/encoding/secconf"
 )
 
 // SecretAgent loads and holds a keypair needed for
@@ -22,7 +21,7 @@ func (secretAgent *SecretAgent) Decrypt(encrypted string) (string, error) {
 	if secretAgent.key == nil {
 		return "", errors.New("SecretAgent missing key")
 	}
-	b, err := secconf.Decode(
+	b, err := secconfDecode(
 		[]byte(encrypted),
 		bytes.NewBuffer(secretAgent.key))
 	if err != nil {
@@ -61,7 +60,7 @@ func (secretAgent *SecretAgent) Encrypt(decrypted string) (string, error) {
 	if secretAgent.key == nil {
 		return "", errors.New("SecretAgent missing key")
 	}
-	b, err := secconf.Encode(
+	b, err := secconfEncode(
 		[]byte(decrypted),
 		bytes.NewBuffer(secretAgent.key))
 	if err != nil {
